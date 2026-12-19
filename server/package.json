@@ -1,0 +1,14 @@
+{
+  "name": "elejarvis-server",
+  "version": "1.0.0",
+  "description": "ELEJarvis 배송 웹 서버 (웹 화면 <-> ROS2)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

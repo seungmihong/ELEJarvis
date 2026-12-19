@@ -1,0 +1,10 @@
+node_modules/
+server/data/
+__pycache__/
+*.pyc
+.pytest_cache/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+.DS_Store
+.vscode/

@@ -1,0 +1,12 @@
+# 서버 주소는 웹 서버를 실행한 PC(또는 Jetson) IP
+amr_client:
+  ros__parameters:
+    server_url: "ws://127.0.0.1:3000/ws"
+    camera_topic: ""        # 하부 웹캠 영상을 웹에 보내려면 예: "/camera/image_raw/compressed"
+    camera_max_fps: 8.0
+
+arm_client:
+  ros__parameters:
+    server_url: "ws://127.0.0.1:3000/ws"
+    camera_topic: ""        # 상부 카메라 영상을 웹에 보내려면 지정
+    camera_max_fps: 8.0
