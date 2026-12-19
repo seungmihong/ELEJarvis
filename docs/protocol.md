@@ -46,11 +46,11 @@ IDLE -> TO_PICKUP -> PICKING -> TO_DEST -> DELIVERING -> RETURNING -> IDLE
 관리자 안전 확인 및 resume: 중단 배송 실패 기록 → IDLE (명령 재생 없음)
 ```
 
-## Correlation and reconnect
+## 연결 및 응답 처리
 
 - 각 로봇 역할은 한 WebSocket 연결만 허용한다. 서버는 등록 후 welcome을 전송한다.
 - 완료 메시지는 요청과 같은 deliveryId 및 commandId, 정확한 waypoint/task, boolean ok를 포함해야 한다.
 - 브리지는 현재 명령 하나를 보관해 ROS2 String 응답을 WebSocket ID에 매핑한다. 중단 시 보관 명령을 삭제한다.
-- ROS2 String에는 ID가 없으므로 같은 이름의 지연 메시지까지 완전히 판별할 수는 없다. 실물 배치 시 ID를 포함한 Action/메시지 기반 변경이 필요하다.
+- WebSocket 구간에서는 작업 ID로 응답을 구분한다. ROS2 String 토픽은 waypoint 또는 task 이름으로 확인한다. 동일 이름의 지연 응답은 구분되지 않는다.
 - 재접속 시 STOPPED 상태면 정지 명령을 다시 전달한다. 관리자 resume은 양쪽 연결과 confirmed:true가 필요하다. 현장 확인 없이 해제하지 않는다.
-- 역할 구분은 인증이 아니다. 실험용 격리 네트워크에서만 실행한다.
+- 서버는 실험용 로봇 LAN에서 실행한다. 역할 구분은 인증을 대체하지 않는다.
